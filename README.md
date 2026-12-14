@@ -16,6 +16,8 @@
 
 ### [▶ Abrir no navegador](https://recfsociety.github.io/pomodoro-neon/) · [⬇ Baixar instaladores](https://github.com/recfsociety/pomodoro-neon/releases/latest)
 
+<img src="docs/tela-web.png" alt="Pomodoro Neon rodando" width="420">
+
 </div>
 
 ## Recursos

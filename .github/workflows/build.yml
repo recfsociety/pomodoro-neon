@@ -19,7 +19,7 @@ jobs:
     name: Testes
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
       - run: bash scripts/preparar_plataformas.sh
@@ -31,15 +31,15 @@ jobs:
     needs: testes
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: "17" }
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
       - run: bash scripts/preparar_plataformas.sh
       - run: flutter build apk --release
       - run: mv build/app/outputs/flutter-apk/app-release.apk pomodoro-neon-android.apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with: { name: android, path: pomodoro-neon-android.apk }
 
   windows:
@@ -47,7 +47,7 @@ jobs:
     needs: testes
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
       - run: bash scripts/preparar_plataformas.sh
@@ -55,7 +55,7 @@ jobs:
       - run: flutter build windows --release
       - run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath pomodoro-neon-windows.zip
         shell: pwsh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with: { name: windows, path: pomodoro-neon-windows.zip }
 
   macos:
@@ -63,7 +63,7 @@ jobs:
     needs: testes
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
       - run: bash scripts/preparar_plataformas.sh
@@ -72,7 +72,7 @@ jobs:
           cd build/macos/Build/Products/Release
           APP="$(ls -d *.app | head -1)"
           ditto -c -k --keepParent "$APP" "$GITHUB_WORKSPACE/pomodoro-neon-macos.zip"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with: { name: macos, path: pomodoro-neon-macos.zip }
 
   web:
@@ -80,7 +80,7 @@ jobs:
     needs: testes
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
       - run: bash scripts/preparar_plataformas.sh
@@ -112,7 +112,7 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
@@ -140,7 +140,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         with: { merge-multiple: true }
       - uses: softprops/action-gh-release@v2
         with:
