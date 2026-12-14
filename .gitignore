@@ -1,0 +1,16 @@
+# pastas geradas por scripts/preparar_plataformas.sh e pelo Flutter
+/android/
+/windows/
+/macos/
+/web/
+/ios/
+/linux/
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+pubspec.lock
+*.iml
+.idea/
+.DS_Store

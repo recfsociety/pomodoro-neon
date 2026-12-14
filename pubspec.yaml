@@ -1,0 +1,40 @@
+name: pomodoro_neon
+description: "Timer Pomodoro com visual neon para Android, Windows, macOS e Web."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+
+flutter_launcher_icons:
+  image_path: "assets/icone.png"
+  android: true
+  ios: false
+  adaptive_icon_background: "#060B14"
+  adaptive_icon_foreground: "assets/icone_frente.png"
+  web:
+    generate: true
+    image_path: "assets/icone.png"
+    background_color: "#060B14"
+    theme_color: "#00E5FF"
+  windows:
+    generate: true
+    image_path: "assets/icone.png"
+    icon_size: 256
+  macos:
+    generate: true
+    image_path: "assets/icone.png"

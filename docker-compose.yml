@@ -1,0 +1,8 @@
+services:
+  pomodoro:
+    build: .
+    image: ghcr.io/recfsociety/pomodoro-neon:latest
+    container_name: pomodoro-neon
+    ports:
+      - "8080:80"
+    restart: unless-stopped
